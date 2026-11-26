@@ -22,7 +22,11 @@ gc_obj$L3_GCB_annotation %>% unique()
 gc_obj$L6_GCB_annotation %>% unique()
 
 # Add GC annotations to full_obj
-gc_meta <- gc_obj[[]] %>% select(L3_GCB_annotation, L6_GCB_annotation)
+gc_meta <- gc_obj[[]] %>% select(L3_GCB_annotation, L6_GCB_annotation, clone_subgroup_id_90_similarity) %>% 
+  mutate(
+    has_bcr = ifelse(!is.na(clone_subgroup_id_90_similarity), TRUE, FALSE)
+  )
+table(gc_meta$L3_GCB_annotation, gc_meta$has_bcr)
 table(rownames(gc_meta) %in% colnames(full_obj))
 full_obj <- AddMetaData(full_obj, gc_meta)
 
@@ -191,12 +195,12 @@ ggsave(glue("{outdir}/VlnPlot_subset.png"), width = 12, height = 8)
 
 subset_obj_integrated$L1_L3_annotations %>% table()
 
-# version <- "non_cycling"
-# non_cycling_subset <- c("BACH2+", "DZ", "LZ", "LZ_transitioning", "Pre_MBC", "Pre_PB", "Memory_B_cells", "Naive_B_cells", "Unconventional_B_cells")
-# subset_obj <- subset(subset_obj_integrated, L1_L3_annotations %in% non_cycling_subset)
-version <- "cycling"
-cycling_subset <- c("BACH2_cycling", "DZ_cycling", "LZ_cycling", "Pre_MBC_cycling", "Memory_B_cells", "Naive_B_cells", "Unconventional_B_cells")
-subset_obj <- subset(subset_obj_integrated, L1_L3_annotations %in% cycling_subset)
+version <- "non_cycling"
+non_cycling_subset <- c("BACH2+", "DZ", "LZ", "LZ_transitioning", "Pre_MBC", "Pre_PB", "Memory_B_cells", "Naive_B_cells", "Unconventional_B_cells")
+subset_obj <- subset(subset_obj_integrated, L1_L3_annotations %in% non_cycling_subset)
+# version <- "cycling"
+# cycling_subset <- c("BACH2_cycling", "DZ_cycling", "LZ_cycling", "Pre_MBC_cycling", "Memory_B_cells", "Naive_B_cells", "Unconventional_B_cells")
+# subset_obj <- subset(subset_obj_integrated, L1_L3_annotations %in% cycling_subset)
 
 subset_obj$L1_L3_annotations %>% table()
 
@@ -250,16 +254,58 @@ subset_obj_int <- FindClusters(subset_obj_int, resolution = 0.3)
 subset_obj_int <- RunUMAP(subset_obj_int, reduction = "pca", dims = 1:10, verbose = FALSE, reduction.name = glue("{version}_umap.harmony"))
 
 # Plot
+# DimPlot(
+#   subset_obj_int, reduction = glue("{version}_umap.harmony"), 
+#   group.by = "L1_L3_annotations", split.by = "patient", 
+#   ncol = 4, cols = L1_L3_colors
+# ) + 
+#   plot_annotation(
+#     caption = glue("Cell types downsampled to at most {max_cells} cells each")
+#   )
+# ggsave(glue("{outdir}/Dimplot_{version}_L1_L3_split.png"), width = 15, height = 4.5) 
+
 DimPlot(
   subset_obj_int, reduction = glue("{version}_umap.harmony"), 
-  group.by = "L1_L3_annotations", split.by = "patient", 
-  ncol = 4, cols = L1_L3_colors
+  group.by = "L1_L3_annotations", cols = L1_L3_colors
 ) + 
+  ggtitle("Annotations") +
   plot_annotation(
     caption = glue("Cell types downsampled to at most {max_cells} cells each")
   )
-ggsave(glue("{outdir}/Dimplot_{version}_L1_L3_split.png"), width = 15, height = 4.5) 
+ggsave(glue("{outdir}/Dimplot_{version}_L1_L3.png"), width = 7, height = 6)
 # DimPlot(subset_obj_int, reduction = "bach2_umap.harmony", split.by = "Patient", ncol = 5)
+
+# BCR data
+
+# Add BCR data 
+df_clone <- readRDS("50_BACH2/out/resolve_LC_list_germlined_L1_L3.rds") %>% bind_rows() %>% filter(locus == "IGH")
+df_clone_clean <- df_clone %>% select(cell_id, clone_subgroup_id_90_similarity)
+
+subset_obj_int$cell_id <- colnames(subset_obj_int) %>% str_remove("_\\d+")
+subset_obj_int$cell_id <- glue("{subset_obj_int$sample}_{subset_obj_int$cell_id}") %>% str_remove("_(Red|Green|Blue|Yellow)") 
+table(df_clone_clean$cell_id %in% subset_obj_int$cell_id)
+
+# Match BCR data to cells in object order
+idx <- match(subset_obj_int$cell_id, df_clone_clean$cell_id)
+subset_obj_int$clone_subgroup_id_90_similarity <- df_clone_clean$clone_subgroup_id_90_similarity[idx]
+
+bcr_meta <- df_clone_clean[idx, ] %>%
+  select(-cell_id) %>%
+  as.data.frame() %>% 
+  mutate(has_bcr = ifelse(!is.na(clone_subgroup_id_90_similarity), TRUE, FALSE))
+rownames(bcr_meta) <- colnames(subset_obj_int)
+
+subset_obj_int <- AddMetaData(subset_obj_int, metadata = bcr_meta)
+
+DimPlot(
+  subset_obj_int, reduction = glue("{version}_umap.harmony"), 
+  group.by = "has_bcr", cols = c("grey", "forestgreen")
+) + 
+  ggtitle("Has BCR data") +
+  plot_annotation(
+    caption = glue("Cell types downsampled to at most {max_cells} cells each")
+  )
+ggsave(glue("{outdir}/Dimplot_{version}_has_BCR.png"), width = 7, height = 6)
 
 # Split 
 gc_obj.list <- SplitObject(subset_obj_int, split.by = "patient")
@@ -274,7 +320,8 @@ nMP <- 8
 geneNMF.metaprograms <- getMetaPrograms(
   geneNMF.programs,
   nMP=nMP,
-  weight.explained = 0.7,
+  weight.explained = 0.7,  
+  # min.confidence = 0.7, # Andrea?
   max.genes=100
 )
 
@@ -354,3 +401,135 @@ for (category in c("H", "C5")){
   
 }
  
+
+
+# Individual plots 
+
+# category <- "C5"
+category <- "H"
+
+# Intepretation of gene programs by overrepresentation analysis
+top_p <- lapply(geneNMF.metaprograms$metaprograms.genes, function(program) {
+  runGSEA(program, universe=rownames(subset_obj_int), category = category) %>% 
+    filter(padj <= 0.05)
+}) 
+
+top_p
+library(writexl)
+
+# overlapGenes is a list column: collapse it to text so it fits in one Excel cell
+top_p_clean <- lapply(top_p, function(df){
+  df %>%
+    mutate(across(where(is.list), ~ map_chr(.x, ~ paste(.x, collapse = ", "))))
+})
+
+# One sheet with all MPs together
+top_p_all <- bind_rows(top_p_clean, .id = "MP")
+
+write_xlsx(
+  c(list(All_MPs = top_p_all), top_p_clean),
+  path = glue("50_BACH2/out/{version}_MP{nMP}_ORA_{category}_padj005.xlsx")
+)
+
+top_p_to_MP <- lapply(names(top_p), function(MP){
+  
+  # MP <- "MP2"
+  
+  top_p[[MP]] %>% 
+    select(pathway) %>% 
+    head(3) %>% 
+    pull() %>% 
+    paste0(collapse = "\n")
+  
+}) %>% 
+  setNames(names(top_p))
+
+df_top_p_to_MP <- data.frame(
+  MP = names(top_p_to_MP), 
+  pathway = top_p_to_MP %>% unlist()
+) %>% 
+  mutate(
+    MP_top_p = glue("{MP}\n{pathway}")
+  )
+
+# Boxplot of population and MPs
+df_plot <- subset_obj_int@meta.data %>% select(names(mp.genes), L1_L3_annotations) %>% 
+  pivot_longer(cols = starts_with("MP"), names_to = "MP") %>% 
+  left_join(df_top_p_to_MP, by = "MP") 
+
+annotation_levels <- c(
+  "BACH2+", "LZ", "LZ_transitioning", "DZ", "Pre_MBC", "Pre_PB", 
+  "Naive_B_cells", "Memory_B_cells", "Unconventional_B_cells"
+)
+
+# Boxplot of population and MPs
+for (this_MP in unique(df_plot$MP)){
+  
+  # this_MP <- "MP1"
+  version_txt <- version %>% str_replace_all("_", "-") %>% str_to_sentence()
+  
+  df_plot %>% 
+    filter(
+      MP == this_MP
+    ) %>% 
+    mutate(
+      L1_L3_annotations = factor(L1_L3_annotations, levels = annotation_levels)
+    ) %>% 
+    ggplot(aes(x = L1_L3_annotations, y = value, color = L1_L3_annotations)) + 
+    geom_boxplot() + 
+    theme_bw() + 
+    # facet_wrap(vars(MP_top_p)) +
+    scale_color_manual(values = L1_L3_colors) + 
+    labs(
+      # title = glue("{version_txt}: Over-representation analysis ({category})"),
+      title = glue("{version_txt} {this_MP}"),
+      y = "MP module score",
+      subtitle = glue("Cell types downsampled to at most {max_cells} cells each."),
+      x = "Cell type"
+    ) + 
+    theme(
+      axis.text.x = element_text(angle = 45, hjust = 1),
+      legend.position = "none"
+    ) 
+  
+  # ggsave(glue("{outdir}/BACH2_BACH2_cycling_MP{nMP}_ORA_{category}.png"), width = 13, height = 6)
+  # ggsave(glue("{outdir}/{version}_MP{nMP}_ORA_{category}_{this_MP}.png"), width = 9, height = 5.5)
+  ggsave(glue("{outdir}/{version}_MP{nMP}_{this_MP}.png"), width = 9, height = 5.5)
+  
+}
+  
+
+
+# PCA on MPs
+library(patchwork)
+
+df_mp <- subset_obj_int@meta.data %>%
+  select(starts_with("MP", ignore.case = FALSE), L1_L3_annotations) 
+
+pca <- df_mp %>%
+  select(-L1_L3_annotations) %>%
+  prcomp(center = TRUE, scale. = TRUE)
+
+var_expl <- round(100 * pca$sdev^2 / sum(pca$sdev^2), 1)
+
+df_pca <- as_tibble(pca$x[, 1:3]) %>%
+  mutate(L1_L3_annotations = df_mp$L1_L3_annotations)
+
+plot_pcs <- function(x, y) {
+  ggplot(df_pca, aes(.data[[x]], .data[[y]], color = L1_L3_annotations)) +
+    geom_point(size = 0.5, alpha = 0.6) +
+    labs(
+      x = glue("{x} ({var_expl[as.integer(str_remove(x, 'PC'))]}%)"),
+      y = glue("{y} ({var_expl[as.integer(str_remove(y, 'PC'))]}%)"), 
+      color = "Annotations"
+    ) +
+    theme_classic() + 
+    scale_color_manual(values = L1_L3_colors)
+}
+
+(plot_pcs("PC1", "PC2") | plot_pcs("PC1", "PC3") | plot_pcs("PC2", "PC3")) +
+  plot_layout(guides = "collect") &
+  plot_annotation(title = "PCA of MP scores") &
+  guides(color = guide_legend(override.aes = list(size = 3, alpha = 1)))
+
+ggsave(glue("{outdir}/PCA_on_MP.png"), width = 16.5, height = 5.5)
