@@ -54,6 +54,8 @@ min_cells_tree <- 3         # trees with fewer cells in the tree are not compare
 burst_min_children <- 3
 burst_min_parent_cells <- 10
 
+composition_exclude_types <- c("GC_B_cells")   # left out of the composition analysis
+
 # ------------------------------------------------------------------------------
 # Helpers
 # ------------------------------------------------------------------------------
@@ -430,7 +432,10 @@ ggsave(glue("{outdir}/tree_metrics_vs_size.png"), width = 13, height = 12)
 # composition of the remaining cells can be compared between the groups.
 
 composition <- cells %>%
-  filter(!cell_type %in% BACH2_labels, !is.na(cell_type)) %>%
+  filter(
+    !cell_type %in% c(BACH2_labels, composition_exclude_types),
+    !is.na(cell_type)
+  ) %>%
   dplyr::count(group, patient, clone_full_name, cell_type) %>%
   complete(nesting(group, patient, clone_full_name), cell_type, fill = list(n = 0)) %>%
   group_by(clone_full_name) %>%

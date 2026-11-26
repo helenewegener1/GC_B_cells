@@ -138,7 +138,7 @@ for (HH in patients){
       summarise(count = n(), .groups = "drop") %>%
       pivot_wider(names_from = L1_annotation, values_from = count, values_fill = 0)
 
-    write.csv(L1_counts, glue("50_BACH2/gctree_meta/{sample}_L1_counts.csv"), row.names = FALSE)
+    write.csv(L1_counts, glue("50_BACH2/gctree_meta/{sample}_L1_annotation_counts.csv"), row.names = FALSE)
     
     # L3_counts.csv
     L3_counts <- gctree_meta %>%
@@ -149,7 +149,7 @@ for (HH in patients){
       summarise(count = n(), .groups = "drop") %>%
       pivot_wider(names_from = L1_L3_annotation, values_from = count, values_fill = 0)
     
-    write.csv(L1_counts, glue("50_BACH2/gctree_meta/{sample}_L1_L3_counts.csv"), row.names = FALSE)
+    write.csv(L3_counts, glue("50_BACH2/gctree_meta/{sample}_L1_L3_annotation_counts.csv"), row.names = FALSE)
     
     # isotype_counts.csv
     isotype_counts <- gctree_meta %>%
@@ -160,7 +160,7 @@ for (HH in patients){
       summarise(count = n(), .groups = "drop") %>%
       pivot_wider(names_from = c_call_grouped, values_from = count, values_fill = 0)
     
-    write.csv(isotype_counts, glue("50_BACH2/gctree_meta/{sample}_isotype_counts.csv"), row.names = FALSE)
+    write.csv(isotype_counts, glue("50_BACH2/gctree_meta/{sample}_c_call_grouped_counts.csv"), row.names = FALSE)
     
     # sample_clean_fol_counts.csv
     sample_clean_fol_counts <- gctree_meta %>%

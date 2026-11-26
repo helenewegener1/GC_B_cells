@@ -532,33 +532,6 @@ ggplot(md, aes(exonic, intronic)) +
 
 ggsave(glue("{outdir_DropletQC_all}/exonic_VS_intronic_RNA.png"), width = 10, height = 7.5)
 
-# 2. Relative to other GC B cells in the same library (log2 fold change of medians)
-ref <- md %>%
-  filter(L1_L3_annotation %in% c("BACH2+", "BACH2_cycling")) %>%
-  group_by(orig.ident) %>%
-  summarise(ref_exonic = median(exonic), ref_intronic = median(intronic))
-
-rel <- md %>%
-  inner_join(ref, by = "orig.ident") %>%
-  group_by(L1_L3_annotation) %>%
-  summarise(
-    n_cells         = n(),
-    log2FC_exonic   = round(median(log2(exonic   / ref_exonic)), 2),
-    log2FC_intronic = round(median(log2(intronic / ref_intronic)), 2),
-    median_NF       = round(median(nuclear_fraction), 3)
-  ) %>%
-  arrange(log2FC_exonic)
-rel
-
-# 3. Exonic vs intronic per cell
-ggplot(md, aes(exonic, intronic)) +
-  geom_point(data = filter(md, !grepl("BACH2", L1_L3_annotation)), colour = "grey80", size = 0.3) +
-  geom_point(data = filter(md, grepl("BACH2", L1_L3_annotation)), aes(colour = L1_L3_annotation), size = 0.5) +
-  scale_x_log10() + scale_y_log10() +
-  scale_colour_manual(values = c(`BACH2+` = "firebrick", `BACH2 cycling` = "#2a78d6")) +
-  labs(x = "Exonic UMIs (est.)", y = "Intronic UMIs (est.)", colour = NULL) +
-  theme_bw()
-
 
 # # ------------------------------------------------------------------------------
 # # Quick checks 
