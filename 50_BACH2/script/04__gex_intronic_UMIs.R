@@ -57,10 +57,10 @@ mol_files
 # }))
 # 
 # saveRDS(umi_df, glue("{WD}/50_BACH2/out/04_umi_df.rds"))
-umi_df <- readRDS("50_BACH2/out/04_umi_df.rds")
+umi_df <- readRDS(glue("{WD}/50_BACH2/out/04_umi_df.rds"))
 
 # Meta data 
-seu_obj <- readRDS("50_BACH2/out/seu_obj_L1_L3_annotation.rds")
+seu_obj <- readRDS(glue("{WD}/50_BACH2/out/seu_obj_L1_L3_annotation.rds"))
 # samples <- seu_obj$sample %>% unique()
 
 md <- seu_obj@meta.data %>%
@@ -72,7 +72,7 @@ nrow(md)
 sum(is.na(md$exonic))   # should be 0; otherwise the key formats differ
 
 # Plot: Exonic vs intronic RNA per cell type
-outdir <- "50_BACH2/plot/04_gex/sample_molecule_info_all"
+outdir <- glue("{WD}/50_BACH2/plot/04_gex/sample_molecule_info_all")
 dir.create(outdir, recursive = TRUE, showWarnings = FALSE)
 
 nf_lines <- data.frame(nf = c(0.1, 0.25, 0.5)) %>%
