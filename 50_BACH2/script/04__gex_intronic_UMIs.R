@@ -3,7 +3,6 @@ library(tidyverse)
 library(Seurat)
 library(glue)
 library(patchwork)
-source("10_broad_annotation/script/color_palette.R")
 
 # ------------------------------------------------------------------------------
 # sample_molecule_info.hd file
@@ -11,6 +10,8 @@ source("10_broad_annotation/script/color_palette.R")
 
 WD <- "/home/projects/dtu_00062/people/helweg/projects/GC_B_cells/"
 # WD <- getwd()
+
+source(glue("{WD}/10_broad_annotation/script/color_palette.R"))
 
 base <- glue("{WD}/05_run_cellranger/out_v9/")
 samples <- list.files(base) %>% str_remove("^res_")
