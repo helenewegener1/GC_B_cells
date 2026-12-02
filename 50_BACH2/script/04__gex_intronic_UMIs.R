@@ -180,8 +180,8 @@ build_umi_assay <- function(seu_obj, samples, umi_type) {
 # Build the exon and intron assays
 # ------------------------------------------------------------------------------
 
-exon_mat   <- build_umi_assay(seu_obj, samples_in_seu_obj, umi_type = 1)
-intron_mat <- build_umi_assay(seu_obj, samples_in_seu_obj, umi_type = 0)
+exon_mat   <- build_umi_assay(seu_obj, samples, umi_type = 1)
+intron_mat <- build_umi_assay(seu_obj, samples, umi_type = 0)
 
 dim(exon_mat)     # columns should equal ncol(seu_obj)
 dim(intron_mat)
