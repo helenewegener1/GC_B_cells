@@ -198,6 +198,8 @@ seu_obj[["intron"]] <- CreateAssay5Object(counts = intron_mat)
 summary(Matrix::colSums(exon_mat) + Matrix::colSums(intron_mat) -
           Matrix::colSums(LayerData(seu_obj, assay = "RNA", layer = "counts")))
 
+saveRDS(seu_obj, glue("{WD}/50_BACH2/out/seu_obj_full_exon_intron_pre.rds"))
+
 # ------------------------------------------------------------------------------
 # Run the same pipeline on both assays
 # ------------------------------------------------------------------------------
@@ -656,7 +658,7 @@ saveRDS(seu_obj, glue("{WD}/50_BACH2/out/seu_obj_full_exon_intron.rds"))
 # ------------------------------------------------------------------------------
 # Get gene length
 # ------------------------------------------------------------------------------
-# 
+
 # library(rtracklayer)
 # library(GenomicRanges)
 # 
@@ -686,16 +688,103 @@ saveRDS(seu_obj, glue("{WD}/50_BACH2/out/seu_obj_full_exon_intron.rds"))
 #                                      "TTN", "LARGE1", "PDE4D", "MALAT1", "KCNQ1OT1"))
 # 
 # # Distribution of gene length
-# ggplot(gene_len, aes(x = span_kb)) + 
-#   geom_density() + 
+# p <- ggplot(gene_len, aes(x = span_kb)) +
+#   geom_density() +
 #   scale_x_log10(
-#     # breaks = c(1, 10, 100, 1000),
+#     breaks = c(0.1, 1, 10, 100, 1000),
 #     # labels = scales::label_number()
+#   ) +
+#   theme_bw() +
+#   labs(
+#     title = "Distribution of gene length",
+#     x = "Gene length (kb)",
+#     y = "Density"
+#   )
+# 
+# ggsave(glue("{outdir}/gene_length.png"), p)
+# 
+# 
+# # Highlight genes 
+# library(ggrepel)
+# 
+# # Genes to highlight
+# # genes_of_interest <- c("BACH2", "LARGE1")
+# # name <- "BACH2"
+# 
+# # genes_of_interest <- c("IGHM", "IGHD", paste0("IGHA", c(1,2)), "IGHE", paste0("IGHG", c(1,2,3,4)))
+# # name <- "IGH"
+# 
+# # genes_of_interest <- grep("IGHV", gene_len$gene_name, value = TRUE)
+# # name <- "IGHV"
+# 
+# # genes_of_interest <- grep("IGHJ", gene_len$gene_name, value = TRUE)
+# # name <- "IGHJ"
+# 
+# # # library(msigdbr)
+# # hallmark_apoptosis <- msigdbr(species = "Homo sapiens", category = "H") |>
+# #   dplyr::filter(gs_name == "HALLMARK_APOPTOSIS") |>
+# #   dplyr::pull(gene_symbol)
+# # genes_of_interest <- gene_len %>% filter(gene_name %in% hallmark_apoptosis) %>% pull(gene_name)
+# # name <- "HALLMARK_APOPTOSIS"
+# 
+# # cell_death_markers <- unique(c(
+# #   # Intrinsic (mitochondrial) apoptosis, pro-apoptotic
+# #   "BAX", "BAK1", "BOK", "BCL2L11", "BBC3", "PMAIP1", "BID", "BAD",
+# #   "BMF", "HRK", "CYCS", "APAF1", "CASP9", "DIABLO",
+# #   # Anti-apoptotic / survival
+# #   "BCL2", "BCL2L1", "MCL1", "BCL2A1", "BCL2L2",
+# #   "XIAP", "BIRC2", "BIRC3", "BIRC5", "CFLAR",
+# #   # Extrinsic (death receptor) apoptosis
+# #   "FAS", "FASLG", "TNFRSF10A", "TNFRSF10B", "TNFSF10",
+# #   "TNFRSF1A", "FADD", "TRADD", "CASP8", "CASP10",
+# #   # Executioner phase
+# #   "CASP3", "CASP6", "CASP7", "PARP1", "DFFA", "DFFB", "ENDOG", "AIFM1",
+# #   # p53-mediated apoptosis
+# #   "TP53", "MDM2", "CDKN1A", "PERP", "TP53I3", "FDXR",
+# #   # Necroptosis
+# #   "RIPK1", "RIPK3", "MLKL", "ZBP1", "TNF",
+# #   # Pyroptosis
+# #   "CASP1", "CASP4", "CASP5", "GSDMD", "GSDME", "NLRP3",
+# #   "NLRC4", "AIM2", "PYCARD", "IL1B", "IL18",
+# #   # Ferroptosis (regulators and readout genes)
+# #   "GPX4", "SLC7A11", "AIFM2", "ACSL4", "LPCAT3", "ALOX15",
+# #   "TFRC", "NCOA4", "FTH1", "FTL", "HMOX1", "PTGS2", "CHAC1",
+# #   # Autophagy-associated
+# #   "BECN1", "ATG5", "ATG7", "ATG12", "ULK1", "MAP1LC3B", "SQSTM1",
+# #   # Parthanatos
+# #   "PARP1", "AIFM1", "MIF"
+# # ))
+# # genes_of_interest <- gene_len %>% filter(gene_name %in% cell_death_markers) %>% pull(gene_name)
+# # name <- "cell_death_markers"
+# 
+# # Distribution of gene length
+# p2 <- p + 
+#   geom_vline(
+#     data = gene_len %>% filter(gene_name %in% genes_of_interest), 
+#     aes(xintercept = span_kb), 
+#     linetype = "dashed", 
+#     colour = "firebrick"
+#   ) + 
+#   # geom_text_repel(
+#   #   data = highlight,
+#   #   aes(x = span_kb-50, y = 0, label = gene_name),
+#   #   nudge_y = 0.05,
+#   #   direction = "x",
+#   #   angle = 90,
+#   #   size = 3,
+#   #   colour = "firebrick",
+#   #   segment.colour = NA
+#   # ) +
+#   scale_x_log10(
+#     breaks = c(0.1, 1, 10, 100, 1000),
+#     labels = scales::label_number()
 #   ) + 
 #   theme_bw() + 
 #   labs(
-#     title = "Distribution of gene length", 
+#     title = glue("Distribution of gene length: {name}"), 
 #     x = "Gene length (kb)", 
 #     y = "Density"
 #   )
-
+# 
+# p2
+# ggsave(glue("{outdir}/gene_length_{name}.png"), p2)
