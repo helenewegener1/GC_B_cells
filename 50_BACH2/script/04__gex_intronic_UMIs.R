@@ -180,8 +180,13 @@ build_umi_assay <- function(seu_obj, samples, umi_type) {
 # Build the exon and intron assays
 # ------------------------------------------------------------------------------
 
-exon_mat   <- build_umi_assay(seu_obj, samples, umi_type = 1)
-intron_mat <- build_umi_assay(seu_obj, samples, umi_type = 0)
+# Samples present both as molecule files and in the object
+samples_in_seu_obj <- intersect(names(mol_files), unique(sub("_[ACGT]+-\\d+$", "", seu_obj$key)))
+samples_in_seu_obj
+setdiff(unique(sub("_[ACGT]+-\\d+$", "", seu_obj$key)), names(mol_files))   # samples in the object without a v9 molecule file
+
+exon_mat   <- build_umi_assay(seu_obj, samples_in_seu_obj, umi_type = 1)
+intron_mat <- build_umi_assay(seu_obj, samples_in_seu_obj, umi_type = 0)
 
 dim(exon_mat)     # columns should equal ncol(seu_obj)
 dim(intron_mat)
@@ -648,9 +653,9 @@ saveRDS(seu_obj, glue("{WD}/50_BACH2/out/seu_obj_full_exon_intron.rds"))
 # p1 | p2
 # ggsave(glue("{outdir}/gcb_vln_top_expressed_ribosomal.png"), width = 11, height = 5)
 # 
-# # ------------------------------------------------------------------------------
-# # Get gene length 
-# # ------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------
+# Get gene length
+# ------------------------------------------------------------------------------
 # 
 # library(rtracklayer)
 # library(GenomicRanges)
@@ -679,3 +684,18 @@ saveRDS(seu_obj, glue("{WD}/50_BACH2/out/seu_obj_full_exon_intron.rds"))
 # 
 # gene_len %>% filter(gene_name %in% c("BACH2", "BCL2", "FCER2", "CCR6", "CD83",
 #                                      "TTN", "LARGE1", "PDE4D", "MALAT1", "KCNQ1OT1"))
+# 
+# # Distribution of gene length
+# ggplot(gene_len, aes(x = span_kb)) + 
+#   geom_density() + 
+#   scale_x_log10(
+#     # breaks = c(1, 10, 100, 1000),
+#     # labels = scales::label_number()
+#   ) + 
+#   theme_bw() + 
+#   labs(
+#     title = "Distribution of gene length", 
+#     x = "Gene length (kb)", 
+#     y = "Density"
+#   )
+
