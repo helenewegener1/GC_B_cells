@@ -1,0 +1,3 @@
+GL,
+seq1,sequence_1
+seq2,sequence_2

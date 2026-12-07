@@ -1,0 +1,315 @@
+
+DNA parsimony algorithm, version 3.697
+
+
+One most parsimonious tree found:
+
+
+  +seq8      
+  |  
+  |     +seq13     
+  |  +--6  
+  |  |  +seq10     
+  |  |  
+  1--2-seq7      
+  |  |  
+  |  |  +seq9      
+  |  +--3  
+  |  |  +seq6      
+  |  |  
+  |  +seq5      
+  |  |  
+  |  |  +seq11     
+  |  +--4  
+  |  |  +seq4      
+  |  |  
+  |  |  +seq12     
+  |  +--5  
+  |  |  +seq3      
+  |  |  
+  |  +seq2      
+  |  |  
+  |  +seq1      
+  |  
+  +----GL        
+
+
+requires a total of     69.000
+
+  between      and       length
+  -------      ---       ------
+     1      seq8         0.009675
+     1           2       0.004398
+     2           6       0.002639
+     6      seq13        0.005277
+     6      seq10        0.007916
+     2      seq7         0.015831
+     2           3       0.002639
+     3      seq9         0.002639
+     3      seq6         0.000000
+     2      seq5         0.002639
+     2           4       0.002639
+     4      seq11        0.007916
+     4      seq4         0.000000
+     2           5       0.002639
+     5      seq12        0.015831
+     5      seq3         0.002639
+     2      seq2         0.000000
+     2      seq1         0.005277
+     1      GL           0.091469
+
+steps in each site:
+         0   1   2   3   4   5   6   7   8   9
+     *-----------------------------------------
+    0|       0   0   0   0   0   0   0   0   0
+   10|   0   0   0   1   0   0   0   0   0   0
+   20|   0   0   0   0   0   0   0   0   0   0
+   30|   0   0   0   2   0   0   0   0   0   0
+   40|   0   1   0   1   0   0   0   0   0   0
+   50|   0   0   0   0   0   0   0   0   0   0
+   60|   0   0   0   0   0   0   1   0   0   1
+   70|   1   1   1   0   0   0   0   0   0   0
+   80|   0   0   0   1   0   0   1   0   0   0
+   90|   0   0   1   1   0   0   0   0   0   0
+  100|   0   0   0   0   0   0   0   1   1   0
+  110|   0   0   1   0   1   0   0   0   0   0
+  120|   0   0   0   0   1   0   1   0   0   1
+  130|   0   0   0   0   0   0   0   0   0   0
+  140|   0   0   0   0   0   0   0   0   0   0
+  150|   0   0   0   0   0   0   0   0   0   0
+  160|   0   0   0   2   0   0   1   1   0   1
+  170|   0   0   0   0   1   0   0   0   0   0
+  180|   0   0   0   0   0   0   0   0   0   0
+  190|   0   0   0   1   0   0   0   0   1   0
+  200|   0   0   0   0   1   0   0   0   0   0
+  210|   0   0   0   0   0   0   0   0   0   0
+  220|   0   0   0   0   0   0   0   0   0   0
+  230|   0   0   0   0   0   0   0   0   1   0
+  240|   0   0   0   0   0   0   0   0   0   0
+  250|   0   0   0   0   0   1   0   0   0   1
+  260|   0   3   0   0   0   1   0   0   0   0
+  270|   0   1   0   0   1   1   0   0   1   0
+  280|   0   0   1   0   0   0   0   0   0   0
+  290|   0   0   0   0   0   0   0   0   0   0
+  300|   0   0   0   1   0   0   0   0   0   1
+  310|   0   0   0   1   0   0   0   0   0   2
+  320|   1   1   1   1   1   1   1   1   1   1
+  330|   1   1   1   1   1   1   2   0   0   0
+  340|   0   0   0   1   0   0   0   0   0   0
+  350|   0   0   0   1   1   0   0   0   0   0
+  360|   0   1   0   0   0   0   0   0   0   0
+  370|   0   0   0   0   0   0   0   0   0   0
+
+From    To     Any Steps?    State at upper node
+                            
+root      1                CAGGTGCAGC TGCAGGAGTC GGGCCCA--- GGACTGGTGA 
+   1   seq8         no     CAGGTGCAGC TGCAGGAGTC GGGCCCA--- GGACTGGTGA 
+   1      2         no     CAGGTGCAGC TGCAGGAGTC GGGCCCA--- GGACTGGTGA 
+   2      6         no     CAGGTGCAGC TGCAGGAGTC GGGCCCA--- GGACTGGTGA 
+   6   seq13        yes    CAGGTGCAGC TGCAGGAGTC GGGCCCA--- GGGCTGGTGA 
+   6   seq10        no     CAGGTGCAGC TGCAGGAGTC GGGCCCA--- GGACTGGTGA 
+   2   seq7         no     CAGGTGCAGC TGCAGGAGTC GGGCCCA--- GGACTGGTGA 
+   2      3         no     CAGGTGCAGC TGCAGGAGTC GGGCCCA--- GGACTGGTGA 
+   3   seq9         no     CAGGTGCAGC TGCAGGAGTC GGGCCCA--- GGACTGGTGA 
+   3   seq6         no     CAGGTGCAGC TGCAGGAGTC GGGCCCA--- GGACTGGTGA 
+   2   seq5         yes    CAGGTGCAGC TGGAGGAGTC GGGCCCA--- GGACTGGTGA 
+   2      4         no     CAGGTGCAGC TGCAGGAGTC GGGCCCA--- GGACTGGTGA 
+   4   seq11        yes    CAGGTGCAGC TGCAGGAGTC GGGCCCA--- GGGCTGGTGA 
+   4   seq4         no     CAGGTGCAGC TGCAGGAGTC GGGCCCA--- GGACTGGTGA 
+   2      5         no     CAGGTGCAGC TGCAGGAGTC GGGCCCA--- GGACTGGTGA 
+   5   seq12        no     CAGGTGCAGC TGCAGGAGTC GGGCCCA--- GGACTGGTGA 
+   5   seq3         no     CAGGTGCAGC TGCAGGAGTC GGGCCCA--- GGACTGGTGA 
+   2   seq2         no     CAGGTGCAGC TGCAGGAGTC GGGCCCA--- GGACTGGTGA 
+   2   seq1         no     CAGGTGCAGC TGCAGGAGTC GGGCCCA--- GGACTGGTGA 
+   1   GL           no     CAGGTGCAGC TGCAGGAGTC GGGCCCA--- GGACTGGTGA 
+
+root      1                AGGCTTCGGA GACCCTGTCC CTCACGTGCA CTGTCTCTGG 
+   1   seq8         no     AGGCTTCGGA GACCCTGTCC CTCACGTGCA CTGTCTCTGG 
+   1      2         no     AGGCTTCGGA GACCCTGTCC CTCACGTGCA CTGTCTCTGG 
+   2      6         no     AGGCTTCGGA GACCCTGTCC CTCACGTGCA CTGTCTCTGG 
+   6   seq13        yes    TGGCTTCGGA GACCCTGTCC CTCACGTGCA CTGTCTCTGG 
+   6   seq10        no     AGGCTTCGGA GACCCTGTCC CTCACGTGCA CTGTCTCTGG 
+   2   seq7         yes    AGGCTTCGGA GACCCTGTCC CTCACGTGGA GTGTCTCTGG 
+   2      3         no     AGGCTTCGGA GACCCTGTCC CTCACGTGCA CTGTCTCTGG 
+   3   seq9         no     AGGCTTCGGA GACCCTGTCC CTCACGTGCA CTGTCTCTGG 
+   3   seq6         no     AGGCTTCGGA GACCCTGTCC CTCACGTGCA CTGTCTCTGG 
+   2   seq5         no     AGGCTTCGGA GACCCTGTCC CTCACGTGCA CTGTCTCTGG 
+   2      4         no     AGGCTTCGGA GACCCTGTCC CTCACGTGCA CTGTCTCTGG 
+   4   seq11        no     AGGCTTCGGA GACCCTGTCC CTCACGTGCA CTGTCTCTGG 
+   4   seq4         no     AGGCTTCGGA GACCCTGTCC CTCACGTGCA CTGTCTCTGG 
+   2      5         no     AGGCTTCGGA GACCCTGTCC CTCACGTGCA CTGTCTCTGG 
+   5   seq12        yes    AGGCTTCGGA GACCCTGTCC CTCACGTGCT CTGTCTCTGG 
+   5   seq3         no     AGGCTTCGGA GACCCTGTCC CTCACGTGCA CTGTCTCTGG 
+   2   seq2         no     AGGCTTCGGA GACCCTGTCC CTCACGTGCA CTGTCTCTGG 
+   2   seq1         yes    AGGCTTCGGA GACCCTGTCC CTCACGTGCA CAGTCTCTGG 
+   1   GL           yes    AGCCTTCGGA GACCCTGTCC CTCACCTGCA CTGTCTCTGG 
+
+root      1                TTTCTCCATC ACC------- --AGTGGTTA CTACTGGGGC 
+   1   seq8         no     TTTCTCCATC ACC------- --AGTGGTTA CTACTGGGGC 
+   1      2         yes    TTTCTCCATC ACT------- --AGTGGTTA CTACTGGGGC 
+   2      6         no     TTTCTCCATC ACT------- --AGTGGTTA CTACTGGGGC 
+   6   seq13        no     TTTCTCCATC ACT------- --AGTGGTTA CTACTGGGGC 
+   6   seq10        no     TTTCTCCATC ACT------- --AGTGGTTA CTACTGGGGC 
+   2   seq7         yes    TTTCTCCATC ACT------- --AGTGGTTA CCAGTGGGGC 
+   2      3         no     TTTCTCCATC ACT------- --AGTGGTTA CTACTGGGGC 
+   3   seq9         no     TTTCTCCATC ACT------- --AGTGGTTA CTACTGGGGC 
+   3   seq6         no     TTTCTCCATC ACT------- --AGTGGTTA CTACTGGGGC 
+   2   seq5         no     TTTCTCCATC ACT------- --AGTGGTTA CTACTGGGGC 
+   2      4         yes    TTTCTCCATC ACT------- --AGTGCTTA CTACTGGGGC 
+   4   seq11        no     TTTCTCCATC ACT------- --AGTGCTTA CTACTGGGGC 
+   4   seq4         no     TTTCTCCATC ACT------- --AGTGCTTA CTACTGGGGC 
+   2      5         yes    TTTCTCCATC ACT------- --AGTGGCTA CTACTGGGGC 
+   5   seq12        yes    TTTCTTCATC ACT------- --AGTGGCTA CTACTGGGGC 
+   5   seq3         no     TTTCTCCATC ACT------- --AGTGGCTA CTACTGGGGC 
+   2   seq2         no     TTTCTCCATC ACT------- --AGTGGTTA CTACTGGGGC 
+   2   seq1         no     TTTCTCCATC ACT------- --AGTGGTTA CTACTGGGGC 
+   1   GL           yes    TTACTCCATC AGC------- --AGTGGTTA CTACTGGGGC 
+
+root      1                TGGGTGCGGC AGCCCCCAGG GAAGGGGCTG GAGTGGATTG 
+   1   seq8         no     TGGGTGCGGC AGCCCCCAGG GAAGGGGCTG GAGTGGATTG 
+   1      2         no     TGGGTGCGGC AGCCCCCAGG GAAGGGGCTG GAGTGGATTG 
+   2      6         no     TGGGTGCGGC AGCCCCCAGG GAAGGGGCTG GAGTGGATTG 
+   6   seq13        no     TGGGTGCGGC AGCCCCCAGG GAAGGGGCTG GAGTGGATTG 
+   6   seq10        no     TGGGTGCGGC AGCCCCCAGG GAAGGGGCTG GAGTGGATTG 
+   2   seq7         no     TGGGTGCGGC AGCCCCCAGG GAAGGGGCTG GAGTGGATTG 
+   2      3         no     TGGGTGCGGC AGCCCCCAGG GAAGGGGCTG GAGTGGATTG 
+   3   seq9         no     TGGGTGCGGC AGCCCCCAGG GAAGGGGCTG GAGTGGATTG 
+   3   seq6         no     TGGGTGCGGC AGCCCCCAGG GAAGGGGCTG GAGTGGATTG 
+   2   seq5         no     TGGGTGCGGC AGCCCCCAGG GAAGGGGCTG GAGTGGATTG 
+   2      4         no     TGGGTGCGGC AGCCCCCAGG GAAGGGGCTG GAGTGGATTG 
+   4   seq11        no     TGGGTGCGGC AGCCCCCAGG GAAGGGGCTG GAGTGGATTG 
+   4   seq4         no     TGGGTGCGGC AGCCCCCAGG GAAGGGGCTG GAGTGGATTG 
+   2      5         no     TGGGTGCGGC AGCCCCCAGG GAAGGGGCTG GAGTGGATTG 
+   5   seq12        yes    TGGGTGCGAC AGCCCCCAGG GAAGGGGCTG GAGTGGATTG 
+   5   seq3         no     TGGGTGCGGC AGCCCCCAGG GAAGGGGCTG GAGTGGATTG 
+   2   seq2         no     TGGGTGCGGC AGCCCCCAGG GAAGGGGCTG GAGTGGATTG 
+   2   seq1         no     TGGGTGCGGC AGCCCCCAGG GAAGGGGCTG GAGTGGATTG 
+   1   GL           yes    TGGATCCGGC AGCCCCCAGG GAAGGGGCTG GAGTGGATTG 
+
+root      1                GGTGTGCCTA TCATAGT--- ------GGGA GCACCTACTA 
+   1   seq8         yes    GGTGTGCCTA TCACAGT--- ------GGGA GCACCTACTA 
+   1      2         no     GGTGTGCCTA TCATAGT--- ------GGGA GCACCTACTA 
+   2      6         no     GGTGTGCCTA TCATAGT--- ------GGGA GCACCTACTA 
+   6   seq13        no     GGTGTGCCTA TCATAGT--- ------GGGA GCACCTACTA 
+   6   seq10        no     GGTGTGCCTA TCATAGT--- ------GGGA GCACCTACTA 
+   2   seq7         yes    GGTGTGCCCA TCATAGT--- ------GGGA GCACCTACTA 
+   2      3         yes    GGTGTGCCTA TCATAGT--- ------GGGA GCACCTATTA 
+   3   seq9         yes    GGTGTGCCTA TCATAGT--- ------GGGA GCTCCTATTA 
+   3   seq6         no     GGTGTGCCTA TCATAGT--- ------GGGA GCACCTATTA 
+   2   seq5         no     GGTGTGCCTA TCATAGT--- ------GGGA GCACCTACTA 
+   2      4         no     GGTGTGCCTA TCATAGT--- ------GGGA GCACCTACTA 
+   4   seq11        no     GGTGTGCCTA TCATAGT--- ------GGGA GCACCTACTA 
+   4   seq4         no     GGTGTGCCTA TCATAGT--- ------GGGA GCACCTACTA 
+   2      5         no     GGTGTGCCTA TCATAGT--- ------GGGA GCACCTACTA 
+   5   seq12        yes    GGAGTGCCTA TCATAGT--- ------GGGA GCACCTACTA 
+   5   seq3         no     GGTGTGCCTA TCATAGT--- ------GGGA GCACCTACTA 
+   2   seq2         no     GGTGTGCCTA TCATAGT--- ------GGGA GCACCTACTA 
+   2   seq1         no     GGTGTGCCTA TCATAGT--- ------GGGA GCACCTACTA 
+   1   GL           yes    GGAGTATCTA TCATAGT--- ------GGGA GCACCTACTA 
+
+root      1                CAATCCGTCC CTCAAG---A GTCGAGTCAC CATATCAGTA 
+   1   seq8         yes    CAATCCGTCC CTCAAG---A GTCGAGTCAC CATATCAATA 
+   1      2         no     CAATCCGTCC CTCAAG---A GTCGAGTCAC CATATCAGTA 
+   2      6         no     CAATCCGTCC CTCAAG---A GTCGAGTCAC CATATCAGTA 
+   6   seq13        no     CAATCCGTCC CTCAAG---A GTCGAGTCAC CATATCAGTA 
+   6   seq10        no     CAATCCGTCC CTCAAG---A GTCGAGTCAC CATATCAGTA 
+   2   seq7         no     CAATCCGTCC CTCAAG---A GTCGAGTCAC CATATCAGTA 
+   2      3         no     CAATCCGTCC CTCAAG---A GTCGAGTCAC CATATCAGTA 
+   3   seq9         no     CAATCCGTCC CTCAAG---A GTCGAGTCAC CATATCAGTA 
+   3   seq6         no     CAATCCGTCC CTCAAG---A GTCGAGTCAC CATATCAGTA 
+   2   seq5         no     CAATCCGTCC CTCAAG---A GTCGAGTCAC CATATCAGTA 
+   2      4         no     CAATCCGTCC CTCAAG---A GTCGAGTCAC CATATCAGTA 
+   4   seq11        no     CAATCCGTCC CTCAAG---A GTCGAGTCAC CATATCAGTA 
+   4   seq4         no     CAATCCGTCC CTCAAG---A GTCGAGTCAC CATATCAGTA 
+   2      5         no     CAATCCGTCC CTCAAG---A GTCGAGTCAC CATATCAGTA 
+   5   seq12        no     CAATCCGTCC CTCAAG---A GTCGAGTCAC CATATCAGTA 
+   5   seq3         no     CAATCCGTCC CTCAAG---A GTCGAGTCAC CATATCAGTA 
+   2   seq2         no     CAATCCGTCC CTCAAG---A GTCGAGTCAC CATATCAGTA 
+   2   seq1         no     CAATCCGTCC CTCAAG---A GTCGAGTCAC CATATCAGTA 
+   1   GL           yes    CAACCCGTCC CTCAAG---A GTCGAGTCAC CATATCAGTA 
+
+root      1                GACACGTCCA AGAACCAGGT ATCCTTGAAG TTGCCCTCTG 
+   1   seq8         no     GACACGTCCA AGAACCAGGT ATCCTTGAAG TTGCCCTCTG 
+   1      2         no     GACACGTCCA AGAACCAGGT ATCCTTGAAG TTGCCCTCTG 
+   2      6         no     GACACGTCCA AGAACCAGGT ATCCTTGAAG TTGCCCTCTG 
+   6   seq13        no     GACACGTCCA AGAACCAGGT ATCCTTGAAG TTGCCCTCTG 
+   6   seq10        yes    GACACGTCCA AGAACCAGGT CTCCTTGAAG TTGCCCTCTG 
+   2   seq7         yes    GACACGTCCA AGAACCAGGT ATCCTTGAAG TTGCCCTTTG 
+   2      3         no     GACACGTCCA AGAACCAGGT ATCCTTGAAG TTGCCCTCTG 
+   3   seq9         no     GACACGTCCA AGAACCAGGT ATCCTTGAAG TTGCCCTCTG 
+   3   seq6         no     GACACGTCCA AGAACCAGGT ATCCTTGAAG TTGCCCTCTG 
+   2   seq5         no     GACACGTCCA AGAACCAGGT ATCCTTGAAG TTGCCCTCTG 
+   2      4         no     GACACGTCCA AGAACCAGGT ATCCTTGAAG TTGCCCTCTG 
+   4   seq11        no     GACACGTCCA AGAACCAGGT ATCCTTGAAG TTGCCCTCTG 
+   4   seq4         no     GACACGTCCA AGAACCAGGT ATCCTTGAAG TTGCCCTCTG 
+   2      5         no     GACACGTCCA AGAACCAGGT ATCCTTGAAG TTGCCCTCTG 
+   5   seq12        yes    GACACGTCCA AGAACCAGGT GTCCTTGAAG TTGCCCTCTG 
+   5   seq3         no     GACACGTCCA AGAACCAGGT ATCCTTGAAG TTGCCCTCTG 
+   2   seq2         no     GACACGTCCA AGAACCAGGT ATCCTTGAAG TTGCCCTCTG 
+   2   seq1         yes    GACACGTCCA AGAATCAGGT ATCCTTGAAG TTGCCCTCTG 
+   1   GL           yes    GACACGTCCA AGAACCAGTT CTCCCTGAAG CTGAGCTCTG 
+
+root      1                TGACCGCCGC AGACACGGCC GTCTATTACT GTGCGAGA?G 
+   1   seq8         yes    TCACCGCCGC AGACACGGCC GTCTATTACT GTGCGAGACG 
+   1      2        maybe   TGACCGCCGC AGACACGGCC GTCTATTACT GTGCGAGAAG 
+   2      6         no     TGACCGCCGC AGACACGGCC GTCTATTACT GTGCGAGAAG 
+   6   seq13        no     TGACCGCCGC AGACACGGCC GTCTATTACT GTGCGAGAAG 
+   6   seq10        yes    TGACCGCCGC AGACACGGCC GTCTATTACT GTACGAGAAG 
+   2   seq7         no     TGACCGCCGC AGACACGGCC GTCTATTACT GTGCGAGAAG 
+   2      3         no     TGACCGCCGC AGACACGGCC GTCTATTACT GTGCGAGAAG 
+   3   seq9         no     TGACCGCCGC AGACACGGCC GTCTATTACT GTGCGAGAAG 
+   3   seq6         no     TGACCGCCGC AGACACGGCC GTCTATTACT GTGCGAGAAG 
+   2   seq5         no     TGACCGCCGC AGACACGGCC GTCTATTACT GTGCGAGAAG 
+   2      4         no     TGACCGCCGC AGACACGGCC GTCTATTACT GTGCGAGAAG 
+   4   seq11        yes    TGACCGCCGC AGACACGGCC GTCTATTATT GTGCGAGAAG 
+   4   seq4         no     TGACCGCCGC AGACACGGCC GTCTATTACT GTGCGAGAAG 
+   2      5         no     TGACCGCCGC AGACACGGCC GTCTATTACT GTGCGAGAAG 
+   5   seq12        no     TGACCGCCGC AGACACGGCC GTCTATTACT GTGCGAGAAG 
+   5   seq3         no     TGACCGCCGC AGACACGGCC GTCTATTACT GTGCGAGAAG 
+   2   seq2         no     TGACCGCCGC AGACACGGCC GTCTATTACT GTGCGAGAAG 
+   2   seq1         no     TGACCGCCGC AGACACGGCC GTCTATTACT GTGCGAGAAG 
+   1   GL           yes    TGACCGCCGC AGACACGGCC GTGTATTACT GTGCGAGA-- 
+
+root      1                AACCCCTACC TCCGCATTTG ATATCTGGGG CCAAGGGACA 
+   1   seq8         no     AACCCCTACC TCCGCATTTG ATATCTGGGG CCAAGGGACA 
+   1      2         no     AACCCCTACC TCCGCATTTG ATATCTGGGG CCAAGGGACA 
+   2      6         yes    AACCCCTACC TCCGCATTTG ATATCTGGGG CCGAGGGACA 
+   6   seq13        no     AACCCCTACC TCCGCATTTG ATATCTGGGG CCGAGGGACA 
+   6   seq10        yes    AACCCCTACC TCCGCATTTG ATATCTGGGG CCGCGGGACA 
+   2   seq7         no     AACCCCTACC TCCGCATTTG ATATCTGGGG CCAAGGGACA 
+   2      3         no     AACCCCTACC TCCGCATTTG ATATCTGGGG CCAAGGGACA 
+   3   seq9         no     AACCCCTACC TCCGCATTTG ATATCTGGGG CCAAGGGACA 
+   3   seq6         no     AACCCCTACC TCCGCATTTG ATATCTGGGG CCAAGGGACA 
+   2   seq5         no     AACCCCTACC TCCGCATTTG ATATCTGGGG CCAAGGGACA 
+   2      4         no     AACCCCTACC TCCGCATTTG ATATCTGGGG CCAAGGGACA 
+   4   seq11        yes    AACCCCTACC TCCGCATTTG ATGTCTGGGG CCAAGGGACA 
+   4   seq4         no     AACCCCTACC TCCGCATTTG ATATCTGGGG CCAAGGGACA 
+   2      5         no     AACCCCTACC TCCGCATTTG ATATCTGGGG CCAAGGGACA 
+   5   seq12        yes    AACCCCTACC TCCGCTTTTG ATATCTGGGG CCAAGGGACA 
+   5   seq3         no     AACCCCTACC TCCGCATTTG ATATCTGGGG CCAAGGGACA 
+   2   seq2         no     AACCCCTACC TCCGCATTTG ATATCTGGGG CCAAGGGACA 
+   2   seq1         no     AACCCCTACC TCCGCATTTG ATATCTGGGG CCAAGGGACA 
+   1   GL           yes    ---------- ------TTTG ATATCTGGGG CCAAGGGACA 
+
+root      1                ATGGTCACCG TCTCTTCAG
+   1   seq8         no     ATGGTCACCG TCTCTTCAG
+   1      2         no     ATGGTCACCG TCTCTTCAG
+   2      6         no     ATGGTCACCG TCTCTTCAG
+   6   seq13        no     ATGGTCACCG TCTCTTCAG
+   6   seq10        no     ATGGTCACCG TCTCTTCAG
+   2   seq7         no     ATGGTCACCG TCTCTTCAG
+   2      3         no     ATGGTCACCG TCTCTTCAG
+   3   seq9         no     ATGGTCACCG TCTCTTCAG
+   3   seq6         no     ATGGTCACCG TCTCTTCAG
+   2   seq5        maybe   ATGGTCACCG TCTCTTNNN
+   2      4         no     ATGGTCACCG TCTCTTCAG
+   4   seq11        no     ATGGTCACCG TCTCTTCAG
+   4   seq4         no     ATGGTCACCG TCTCTTCAG
+   2      5         no     ATGGTCACCG TCTCTTCAG
+   5   seq12        no     ATGGTCACCG TCTCTTCAG
+   5   seq3         yes    CTGGTCACCG TCTCTTCAG
+   2   seq2         no     ATGGTCACCG TCTCTTCAG
+   2   seq1         no     ATGGTCACCG TCTCTTCAG
+   1   GL           no     ATGGTCACCG TCTCTTCAG
+
+

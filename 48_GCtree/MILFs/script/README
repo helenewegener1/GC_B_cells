@@ -32,5 +32,5 @@ cp phylip/phylip-3.697/exe/dnapars /home/projects/dtu_00062/people/helweg/projec
 screen -r 3613935.gctree
 iqsub
 cd /home/people/helweg/gcb/48_GCtree/script
-source gctree_env/bin/activate
+source ../../script/gctree_env/bin/activate
 ./02_run_gctree.sh

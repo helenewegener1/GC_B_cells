@@ -8,11 +8,11 @@ library(glue)
 # ------------------------------------------------------------------------------
 
 resolve_LC_list_germlined <- readRDS("45_immcantation/out/rds/06_resolve_LC_germlined.rds")
-dir.create(glue("48_GCtree/gctree_meta"), recursive = TRUE)
+dir.create(glue("48_GCtree/MILFs/gctree_meta"), recursive = TRUE)
 
 patients <- names(resolve_LC_list_germlined)
 
-fasta_path <- glue("48_GCtree/fasta/")
+fasta_path <- glue("48_GCtree/MILFs/fasta/")
 fasta_files <- list.files(fasta_path)
 
 # resolve_LC_list_germlined$HH117$clone_subgroup_id_90_similarity
@@ -21,32 +21,23 @@ fasta_files <- list.files(fasta_path)
 # L3_GCB_annotation <- readRDS("00_data/GCB_meta_GL.rds")
 L3_GCB_annotation <- readRDS("00_data/GCB_meta_GL_new.rds")
 L3_GCB_annotation$cell_id <- glue("{L3_GCB_annotation$Sample_name}_{rownames(L3_GCB_annotation)}") %>% str_remove("_\\d+")
-PC_annotation <- readRDS("00_data/PC_meta_GL.rds")
+# PC_annotation <- readRDS("00_data/PC_meta_GL.rds")
 
 # Wrangle
-PC_annotation$cell_id <- glue("{PC_annotation$sample}_{rownames(PC_annotation)}") %>% str_remove("_\\d+")
+# PC_annotation$cell_id <- glue("{PC_annotation$sample}_{rownames(PC_annotation)}") %>% str_remove("_\\d+")
 
 # Clean it up 
 L3_GCB_annotation_clean <- L3_GCB_annotation %>% select(cell_id, L3_GCB_annotation)
-PC_annotation_clean <- PC_annotation %>% select(cell_id, RNA_snn_res.0.4.merged)
+# PC_annotation_clean <- PC_annotation %>% select(cell_id, RNA_snn_res.0.4.merged)
 
 # ------------------------------------------------------------------------------
 # Meta data file writing
 # ------------------------------------------------------------------------------
 
-# L1_int_mapping <- c(
-#   "Tfh_cells"                  = 1,
-#   "Naive_Bcells"               = 2,
-#   "Memory_Bcells"              = 3,
-#   "GC_B_cells"                 = 4,
-#   "PCs"                        = 5,
-#   "Unconventional_Bcells"      = 6
-# )
+clone_nrs <- 1:10
 
-clone_nrs <- 2:20
-# patients <- c("HH151", "HH153")
-# patients <- c("HH117", "HH119")
-patients <- c("HH117", "HH119", "HH151", "HH153")
+
+patients <- c("HH117", "HH119")
 
 # clone_nrs <- 1 
 # patients <- c("HH117", "HH151", "HH153")
@@ -85,7 +76,7 @@ for (HH in patients){
     
     # Read idmap.txt file
     sample <- str_split_i(filename, "\\.", 1)
-    idmap <- read.csv(glue("48_GCtree/out/{sample}/idmap.txt"), header = FALSE, col.names = c("seq_unique", "seq_name")) 
+    idmap <- read.csv(glue("48_GCtree/MILFs/out/{sample}/idmap.txt"), header = FALSE, col.names = c("seq_unique", "seq_name")) 
     
     # Remove GL
     idmap <- idmap %>% filter(seq_unique != "GL")
@@ -119,7 +110,7 @@ for (HH in patients){
     # gctree_meta$sample_clean_fol %>% table()
   
     
-    write.csv(gctree_meta, glue("48_GCtree/gctree_meta/{sample}_gctree_meta.txt"), row.names = FALSE, quote = FALSE)
+    write.csv(gctree_meta, glue("48_GCtree/MILFs/gctree_meta/{sample}_gctree_meta.txt"), row.names = FALSE, quote = FALSE)
     
     # L1_counts.csv
     L1_counts <- gctree_meta %>%
@@ -130,7 +121,7 @@ for (HH in patients){
       summarise(count = n(), .groups = "drop") %>%
       pivot_wider(names_from = L1_annotation, values_from = count, values_fill = 0)
 
-    write.csv(L1_counts, glue("48_GCtree/gctree_meta/{sample}_L1_annotation_counts.csv"), row.names = FALSE)
+    write.csv(L1_counts, glue("48_GCtree/MILFs/gctree_meta/{sample}_L1_annotation_counts.csv"), row.names = FALSE)
     
     # L3_counts.csv
     L3_counts <- gctree_meta %>%
@@ -141,7 +132,7 @@ for (HH in patients){
       summarise(count = n(), .groups = "drop") %>%
       pivot_wider(names_from = L1_L3_annotation, values_from = count, values_fill = 0)
     
-    write.csv(L3_counts, glue("48_GCtree/gctree_meta/{sample}_L1_L3_annotation_counts.csv"), row.names = FALSE)
+    write.csv(L3_counts, glue("48_GCtree/MILFs/gctree_meta/{sample}_L1_L3_annotation_counts.csv"), row.names = FALSE)
     
     # isotype_counts.csv
     isotype_counts <- gctree_meta %>%
@@ -152,7 +143,7 @@ for (HH in patients){
       summarise(count = n(), .groups = "drop") %>%
       pivot_wider(names_from = c_call_grouped, values_from = count, values_fill = 0)
     
-    write.csv(isotype_counts, glue("48_GCtree/gctree_meta/{sample}_c_call_grouped_counts.csv"), row.names = FALSE)
+    write.csv(isotype_counts, glue("48_GCtree/MILFs/gctree_meta/{sample}_c_call_grouped_counts.csv"), row.names = FALSE)
     
     # sample_clean_fol_counts.csv
     sample_clean_fol_counts <- gctree_meta %>%
@@ -163,7 +154,7 @@ for (HH in patients){
       summarise(count = n(), .groups = "drop") %>%
       pivot_wider(names_from = sample_clean_fol, values_from = count, values_fill = 0)
 
-    write.csv(sample_clean_fol_counts, glue("48_GCtree/gctree_meta/{sample}_sample_clean_fol_counts.csv"), row.names = FALSE)
+    write.csv(sample_clean_fol_counts, glue("48_GCtree/MILFs/gctree_meta/{sample}_sample_clean_fol_counts.csv"), row.names = FALSE)
 
   }
   

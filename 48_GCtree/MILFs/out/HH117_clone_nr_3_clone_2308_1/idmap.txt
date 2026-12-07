@@ -1,0 +1,7 @@
+GL,
+seq1,sequence_1:sequence_7:sequence_8
+seq2,sequence_2
+seq3,sequence_3
+seq4,sequence_4
+seq5,sequence_5
+seq6,sequence_6

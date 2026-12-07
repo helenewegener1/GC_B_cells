@@ -45,8 +45,8 @@ top_GC_clones <- lapply(MILF_patients, function(HH) {
   # HH <- "HH11"
   
   # find clones that have GC cells in at least 2 different sample_ids
-  # GC_clones <- resolve_LC_list_germlined[[HH]] %>%
-  GC_clones <- resolve_LC_list[[HH]] %>%
+  GC_clones <- resolve_LC_list_germlined[[HH]] %>%
+  # GC_clones <- resolve_LC_list[[HH]] %>%
     filter(
       locus == "IGH", 
       str_detect(sample_clean, "MILF")
